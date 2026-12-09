@@ -18,3 +18,6 @@ region_rect = Rect2(24, 19.5, 57, 59)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=273277063]
 position = Vector2(-0.5, -1)
 shape = SubResource("RectangleShape2D_04fkm")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=795655295]
+rect = Rect2(-22, -27, 47, 48)

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bvsb3ohvxknau" path="res://bg.gd" id="2_62e2m"]
 [ext_resource type="Texture2D" uid="uid://ciecr7qc8s8a3" path="res://play (1).png" id="4_kbped"]
 [ext_resource type="PackedScene" uid="uid://mylscjc68lxj" path="res://character.tscn" id="5_kbped"]
+[ext_resource type="PackedScene" uid="uid://b25unlkrl1v7p" path="res://obstacles.tscn" id="6_fj5cn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04fkm"]
 size = Vector2(1159, 91)
@@ -49,5 +50,8 @@ stretch_mode = 0
 
 [node name="CharacterBody2D" parent="." unique_id=562850373 instance=ExtResource("5_kbped")]
 position = Vector2(107, 314)
+
+[node name="Obstacles" parent="." unique_id=1123318680 instance=ExtResource("6_fj5cn")]
+visible = false
 
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
