@@ -18,6 +18,30 @@ region = Rect2(322, 0, 71, 90)
 atlas = ExtResource("1_glpr6")
 region = Rect2(393, 0, 71, 90)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1b4b"]
+atlas = ExtResource("1_glpr6")
+region = Rect2(180, 296, 73, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tnxx"]
+atlas = ExtResource("1_glpr6")
+region = Rect2(253, 296, 73, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwfjh"]
+atlas = ExtResource("1_glpr6")
+region = Rect2(326, 296, 73, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1sy7"]
+atlas = ExtResource("1_glpr6")
+region = Rect2(399, 296, 73, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm1rv"]
+atlas = ExtResource("1_glpr6")
+region = Rect2(472, 296, 73, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx0ln"]
+atlas = ExtResource("1_glpr6")
+region = Rect2(545, 296, 73, 74)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_glpr6"]
 atlas = ExtResource("1_glpr6")
 region = Rect2(180, 156, 72, 70)
@@ -63,6 +87,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_c1b4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tnxx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwfjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1sy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm1rv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx0ln")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_glpr6")
 }, {
 "duration": 1.0,
@@ -86,7 +133,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04fkm"]
-size = Vector2(174, 256)
+size = Vector2(174, 265)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=562850373]
 
@@ -94,10 +141,10 @@ size = Vector2(174, 256)
 position = Vector2(68, 102.321106)
 scale = Vector2(4.027027, 4.2830276)
 sprite_frames = SubResource("SpriteFrames_o5snl")
-animation = &"run"
+animation = &"jump"
 autoplay = "idle"
-frame_progress = 0.032826114
+frame_progress = 0.61428046
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=229227250]
-position = Vector2(73, 108)
+position = Vector2(73, 112.5)
 shape = SubResource("RectangleShape2D_04fkm")
