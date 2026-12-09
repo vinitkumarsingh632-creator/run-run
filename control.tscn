@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://172qy3e364yn"]
+
+[ext_resource type="Texture2D" uid="uid://lb6h1rsjsbap" path="res://run_bg.jpg" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://ttjcea6jx8iw" path="res://control.gd" id="1_kbped"]
+[ext_resource type="Script" uid="uid://bvsb3ohvxknau" path="res://bg.gd" id="2_62e2m"]
+[ext_resource type="Texture2D" uid="uid://ciecr7qc8s8a3" path="res://play (1).png" id="4_kbped"]
+[ext_resource type="PackedScene" uid="uid://mylscjc68lxj" path="res://character.tscn" id="5_kbped"]
+
+[node name="Control" type="Control" unique_id=1498701450]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kbped")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1071098336]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 4.0
+offset_right = 1151.0
+offset_bottom = 647.0
+texture = ExtResource("1_0fbet")
+script = ExtResource("2_62e2m")
+
+[node name="play" type="TextureButton" parent="." unique_id=576821290]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 62.0
+offset_right = 1011.0
+offset_bottom = 574.0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = ExtResource("4_kbped")
+stretch_mode = 0
+
+[node name="CharacterBody2D" parent="." unique_id=562850373 instance=ExtResource("5_kbped")]
+position = Vector2(53, 297)
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
