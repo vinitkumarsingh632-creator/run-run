@@ -1,13 +1,27 @@
 extends Control
-
 @onready var play = $play
 @onready var characterAnimation = $CharacterBody2D/character
 @onready var character = $CharacterBody2D
 @onready var obstacleNode = preload("res://obstacles.tscn")
 @onready var parallax = $Parallax2D
-var gap = 200
+var gap = 100
 var state = false
 var OBSTACLES = []
+func _game_over(body):
+	if(body == character):
+		print("ding")
+	print('ding ding')
+func _deploy_obstacles(own):
+	own.queue_free()
+	OBSTACLES.erase(own)
+	var obstacles = obstacleNode.instantiate()
+	var diffGap = randi_range(5,8)*gap
+	obstacles.position.x = OBSTACLES[OBSTACLES.size() -1].position.x + diffGap
+	obstacles.position.y = 530
+	self.add_child(obstacles)
+	obstacles.get_node("notifier").screen_exited.connect(_deploy_obstacles.bind(obstacles))
+	obstacles.get_node('Area2D').body_entered.connect(_game_over)
+	OBSTACLES.append(obstacles)
 func _ready() -> void:
 	parallax.autoscroll.x = 0
 	for i in range(3):
@@ -17,13 +31,17 @@ func _ready() -> void:
 			obstacles.position.x = 1000
 			obstacles.position.y = 530
 			self.add_child(obstacles)
+			obstacles.get_node("notifier").screen_exited.connect(_deploy_obstacles.bind(obstacles))
+			obstacles.get_node('Area2D').body_entered.connect(_game_over)
 			OBSTACLES.append(obstacles)
 		else:
 			var obstacles = obstacleNode.instantiate()
 			obstacles.position.y = 530
-			
-			obstacles.position.x = OBSTACLES[OBSTACLES.size() - 1].position.x + gap
+			var diffGap = randi_range(5,8)*gap
+			obstacles.position.x = OBSTACLES[OBSTACLES.size() - 1].position.x + diffGap
 			self.add_child(obstacles)
+			obstacles.get_node("notifier").screen_exited.connect(_deploy_obstacles.bind(obstacles))
+			obstacles.get_node('Area2D').body_entered.connect(_game_over)
 			OBSTACLES.append(obstacles)
 const GRAVITY = 1400.0
 const JUMP_VELOCITY = -800.0
