@@ -6,9 +6,18 @@
 [ext_resource type="Texture2D" uid="uid://ciecr7qc8s8a3" path="res://play (1).png" id="4_kbped"]
 [ext_resource type="PackedScene" uid="uid://mylscjc68lxj" path="res://character.tscn" id="5_kbped"]
 [ext_resource type="PackedScene" uid="uid://b25unlkrl1v7p" path="res://obstacles.tscn" id="6_fj5cn"]
+[ext_resource type="AudioStream" uid="uid://eq2k8hprq6tp" path="res://jump.wav" id="7_iy58a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04fkm"]
 size = Vector2(1159, 91)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgfrq"]
+bg_color = Color(11.3562565, 11.497116, 13.821272, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_04fkm"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fj5cn"]
+load_path = "res://.godot/imported/retry.png-af04a3146abfb7ce64101e5a999118b1.ctex"
 
 [node name="Control" type="Control" unique_id=1498701450]
 layout_mode = 3
@@ -21,7 +30,7 @@ script = ExtResource("1_kbped")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=732029758]
 texture_filter = 1
-repeat_size = Vector2(1151, 0)
+repeat_size = Vector2(1150, 0)
 autoscroll = Vector2(-100, 0)
 
 [node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=1071098336]
@@ -54,4 +63,49 @@ position = Vector2(107, 314)
 [node name="Obstacles" parent="." unique_id=1123318680 instance=ExtResource("6_fj5cn")]
 visible = false
 
+[node name="Label" type="Label" parent="." unique_id=441472163]
+visible = false
+layout_mode = 0
+offset_left = 465.0
+offset_top = 246.0
+offset_right = 826.0
+offset_bottom = 395.0
+theme_override_colors/font_color = Color(1, 0.21176471, 0.15686275, 1)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_vgfrq")
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="retry" type="TextureButton" parent="." unique_id=667188471]
+visible = false
+material = SubResource("CanvasItemMaterial_04fkm")
+layout_mode = 0
+offset_left = 506.0
+offset_top = 347.0
+offset_right = 751.0
+offset_bottom = 616.0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("CompressedTexture2D_fj5cn")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="jump" type="AudioStreamPlayer" parent="." unique_id=1377146094]
+stream = ExtResource("7_iy58a")
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1845517115]
+layout_mode = 0
+offset_right = 206.0
+offset_bottom = 52.0
+selected = 0
+item_count = 3
+popup/item_0/text = "1x"
+popup/item_0/id = 0
+popup/item_1/text = "2x"
+popup/item_1/id = 1
+popup/item_2/text = "3x"
+popup/item_2/id = 2
+
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]
+[connection signal="item_selected" from="OptionButton" to="." method="_on_option_button_item_selected"]
