@@ -6,6 +6,8 @@ extends Control
 @onready var parallax = $Parallax2D
 var speed = 1
 var gap = 100
+var scoreMultiplier = 0.1
+var score = 0
 var state = false
 var OBSTACLES = []
 func _game_over(body):
@@ -40,6 +42,7 @@ func _ready() -> void:
 			OBSTACLES.append(obstacles)
 		else:
 			var obstacles = obstacleNode.instantiate()
+			
 			obstacles.position.y = 530
 			var diffGap = randi_range(5,8)*gap
 			obstacles.position.x = OBSTACLES[OBSTACLES.size() - 1].position.x + diffGap
@@ -50,9 +53,27 @@ func _ready() -> void:
 const GRAVITY = 1400.0
 const JUMP_VELOCITY = -800.0
 const GROUND_Y = 315.0 
-
+func _create_obstacles():
+	var obstacles = obstacleNode.instantiate()
+	obstacles.position.y = 530
+	obstacles.position.x = character.position.x + 900
+	self.add_child(obstacles)
+	OBSTACLES.append(obstacles)
+	obstacles.get_node("notifier").screen_exited.connect(_deploy_obstacles.bind(obstacles))
+	obstacles.get_node('Area2D').body_entered.connect(_game_over)
+	for i in range(4):
+		var newObstacles = obstacleNode.instantiate()
+		newObstacles.position.y = 530
+		var diffGap = randi_range(5,8)*gap
+		newObstacles.position.x = OBSTACLES[OBSTACLES.size() - 1].position.x + diffGap
+		self.add_child(newObstacles)
+		OBSTACLES.append(newObstacles)
+		
+		newObstacles.get_node("notifier").screen_exited.connect(_deploy_obstacles.bind(newObstacles))
+		newObstacles.get_node('Area2D').body_entered.connect(_game_over)
 func _physics_process(delta: float) -> void:
 	# Apply gravity
+	
 	character.velocity.y += GRAVITY * delta
 	character.position.y += character.velocity.y * delta
 
@@ -70,10 +91,14 @@ func _physics_process(delta: float) -> void:
 		character.velocity.y = JUMP_VELOCITY
 	
 	
-
+func _free():
+	for i in OBSTACLES:
+		i.queue_free()
 # Obstacles
 func _process(delta: float) -> void:
 	if state:
+		$score.text = 'Score: {score}'.format({"score":round(score+scoreMultiplier)})
+		score += scoreMultiplier
 		for i in OBSTACLES:
 			i.position.x -= (350 * speed) * delta
 
@@ -91,23 +116,36 @@ func _on_play_pressed() -> void:
 func _on_retry_pressed() -> void:
 	$Label.visible = false
 	$retry.visible = false
+	score = 0
 	parallax.autoscroll.x = -350 * speed
 	character.position.x = 100
 	state = true
 
 
 func _on_option_button_item_selected(index: int) -> void:
+	if(index + 1 == speed):
+		print('returned')
+		return
 	speed = index + 1
 	
 	if(index == 0):
 		gap = 100;
+		scoreMultiplier = 0.1
+		_free()
 		OBSTACLES.clear()
+		_create_obstacles()
 	elif(index == 1):
-		gap = 200
+		gap = 150
+		scoreMultiplier = 0.4
+		_free()
 		OBSTACLES.clear()
+		_create_obstacles()
 	elif(index == 2):
 		gap = 250
+		scoreMultiplier = 0.6
+		_free()
 		OBSTACLES.clear()
+		_create_obstacles()
 	if state:
 		parallax.autoscroll.x = -350 * speed
 	

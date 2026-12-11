@@ -66,10 +66,10 @@ visible = false
 [node name="Label" type="Label" parent="." unique_id=441472163]
 visible = false
 layout_mode = 0
-offset_left = 465.0
-offset_top = 246.0
-offset_right = 826.0
-offset_bottom = 395.0
+offset_left = 460.0
+offset_top = 149.0
+offset_right = 821.0
+offset_bottom = 298.0
 theme_override_colors/font_color = Color(1, 0.21176471, 0.15686275, 1)
 theme_override_font_sizes/font_size = 60
 theme_override_styles/normal = SubResource("StyleBoxFlat_vgfrq")
@@ -81,10 +81,10 @@ vertical_alignment = 1
 visible = false
 material = SubResource("CanvasItemMaterial_04fkm")
 layout_mode = 0
-offset_left = 506.0
-offset_top = 347.0
-offset_right = 751.0
-offset_bottom = 616.0
+offset_left = 513.0
+offset_top = 266.0
+offset_right = 758.0
+offset_bottom = 535.0
 mouse_default_cursor_shape = 2
 texture_normal = SubResource("CompressedTexture2D_fj5cn")
 ignore_texture_size = true
@@ -105,6 +105,17 @@ popup/item_1/text = "2x"
 popup/item_1/id = 1
 popup/item_2/text = "3x"
 popup/item_2/id = 2
+
+[node name="score" type="Label" parent="." unique_id=1257753937]
+layout_mode = 0
+offset_left = 855.0
+offset_top = 8.0
+offset_right = 1135.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/font_size = 30
+text = "Score: 0"
 
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]
