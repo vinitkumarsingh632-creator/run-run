@@ -1,8 +1,8 @@
 # run-run
 
 <p align="center">
- <img src="res://Screenshot/home.png" width = "40%"/>
-<img src = "res://Screenshot/retry.png" width = "40%"/>
+ <img src="Screenshot/home.png" width = "40%"/>
+<img src = "Screenshot/retry.png" width = "40%"/>
 </p>
 
 ## About
