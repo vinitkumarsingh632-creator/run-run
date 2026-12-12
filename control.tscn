@@ -107,11 +107,13 @@ popup/item_2/text = "3x"
 popup/item_2/id = 2
 
 [node name="score" type="Label" parent="." unique_id=1257753937]
-layout_mode = 0
-offset_left = 855.0
-offset_top = 8.0
-offset_right = 1135.0
-offset_bottom = 68.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -113.0
+offset_bottom = 42.0
+grow_horizontal = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_font_sizes/font_size = 30
